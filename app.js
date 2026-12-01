@@ -516,10 +516,10 @@ function applyTemplateState(template) {
   renderOffer();
 }
 
-function saveProject({ silent = false, noAlert = false } = {}) {
+function saveProject({ silent = false } = {}) {
   readState();
   const typedKey = projectKey();
-  const key = silent ? currentProjectKey : typedKey || currentProjectKey;
+  const key = silent ? currentProjectKey : typedKey || currentProjectKey || `projekt:${crypto.randomUUID()}`;
   const contact = textValue("clientContact");
   const name = textValue("projectName");
 
@@ -528,13 +528,6 @@ function saveProject({ silent = false, noAlert = false } = {}) {
   }
 
   if (silent && typedKey && typedKey !== currentProjectKey) {
-    return;
-  }
-
-  if (!key) {
-    if (!silent && !noAlert) {
-      alert("Wpisz nazwę projektu albo telefon/e-mail klienta, żeby zapisać projekt.");
-    }
     return;
   }
 
@@ -1331,7 +1324,7 @@ function renderOffer() {
 
 async function generatePdf() {
   // zapis projektu przy generowaniu PDF, żeby można było do niego wrócić
-  saveProject({ noAlert: true });
+  saveProject();
   renderOffer();
   const button = document.getElementById("printOffer");
   const element = document.getElementById("offerPreview");
@@ -1459,7 +1452,6 @@ function init() {
     renderTemplateHistory();
     document.getElementById("templateHistory").scrollIntoView({ block: "nearest", behavior: "smooth" });
   });
-  document.getElementById("saveProject").addEventListener("click", () => saveProject());
   document.getElementById("newProject").addEventListener("click", newProject);
   document.getElementById("printOffer").addEventListener("click", generatePdf);
 

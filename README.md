@@ -24,3 +24,5 @@ Stałe ceny central i czujników są w pliku `app.js` w tablicach `controlPanels
 Cena klawiatury, sygnalizatorów, robocizna, VAT i rabat są edytowalne bezpośrednio w formularzu.
 
 Zdjęcia produktów są zapisane lokalnie w folderze `assets`, a PDF jest generowany w przeglądarce przez lokalną kopię `html2pdf`.
+
+Przycisk „PDF” zapisuje także projekt w historii w tej przeglądarce, również bez nazwy i kontaktu klienta. Kolejne pobranie PDF aktualizuje bieżący projekt. Przycisk „Nowy” rozpoczyna osobny projekt.
